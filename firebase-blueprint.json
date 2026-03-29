@@ -1,0 +1,48 @@
+{
+  "entities": {
+    "users": {
+      "title": "User Profile",
+      "description": "Stores user information and preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Unique user ID from Firebase Auth" },
+        "email": { "type": "string", "format": "email", "description": "User's email address" },
+        "displayName": { "type": "string", "description": "User's display name" },
+        "photoURL": { "type": "string", "format": "uri", "description": "URL to user's profile picture" },
+        "createdAt": { "type": "number", "description": "Timestamp when the user was created" }
+      },
+      "required": ["uid", "email", "displayName", "createdAt"]
+    },
+    "projects": {
+      "title": "UI Project",
+      "description": "Stores generated UI code and metadata.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique project ID" },
+        "userId": { "type": "string", "description": "Owner's user ID" },
+        "title": { "type": "string", "description": "Project title" },
+        "description": { "type": "string", "description": "Project description" },
+        "prompt": { "type": "string", "description": "Original prompt used for generation" },
+        "jsx": { "type": "string", "description": "Generated React JSX code" },
+        "html": { "type": "string", "description": "Generated HTML code" },
+        "css": { "type": "string", "description": "Generated CSS code" },
+        "jsonStructure": { "type": "object", "description": "JSON representation of the UI" },
+        "config": { "type": "object", "description": "Configuration used for generation" },
+        "createdAt": { "type": "number", "description": "Timestamp when created" },
+        "updatedAt": { "type": "number", "description": "Timestamp when last updated" },
+        "thumbnail": { "type": "string", "format": "uri", "description": "URL to project thumbnail" }
+      },
+      "required": ["id", "userId", "title", "prompt", "jsx", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": "users",
+      "description": "User profile documents"
+    },
+    "/projects/{projectId}": {
+      "schema": "projects",
+      "description": "Generated UI projects"
+    }
+  }
+}

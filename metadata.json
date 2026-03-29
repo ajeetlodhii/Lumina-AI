@@ -1,0 +1,9 @@
+{
+  "name": "Lumina UI - AI UI Generator",
+  "description": "A production-ready AI-powered UI generator that turns prompts into functional React and Tailwind CSS components.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}
